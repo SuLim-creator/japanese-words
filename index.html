@@ -34,7 +34,7 @@ nav button{background:none;font-weight:500}
 <header><h1>일본어 단어장</h1>
 <nav class="row" aria-label="화면"><button data-v="study" aria-pressed="true">카드</button><button data-v="list" aria-pressed="false">단어 목록</button><button data-v="add" aria-pressed="false">단어 넣기</button></nav></header>
 <div class="prog"><div class="bar"><i id="bar"></i></div><p id="stat" role="status">단어를 불러오는 중이에요.</p></div>
-<div class="prog" id="lesw" hidden><label class="row">공부할 과 <select id="les"></select></label></div>
+<div class="prog" id="lesw" hidden><label class="row">공부할 묶음 <select id="les"></select></label></div>
 <main>
 <style>
 #study{padding-block:16px 40px}
@@ -166,17 +166,18 @@ function deal(){deck=scope().filter(w=>!w.k).map(w=>w.id);if(S.mix)shuffle(deck)
 const kj=w=>(w.h||'').split(/[;；\n]/).map(s=>s.trim()).filter(Boolean).map(s=>{const c=[...s][0];return[c,s.slice(c.length).replace(/^[\s:：=\-(]+|\)$/g,'')]});
 const kjHtml=w=>{const l=kj(w);return l.length?`<ul class="kj">${l.map(([c,n])=>`<li><b lang="ja">${esc(c)}</b>${esc(n)}</li>`).join('')}</ul>`:''};
 function kin(w){const cs=[...w.w].filter(c=>KAN.test(c)&&c!=='々');return cs.length?words().filter(o=>o.id!==w.id&&cs.some(c=>o.w.includes(c))).slice(0,4):[]}
+const lab=g=>/^\d+$/.test(g)?g+'과':g;
 const lessons=()=>[...new Set(words().flatMap(lesOf))].sort((a,b)=>a-b||a.localeCompare(b));
 const nextLes=()=>{const l=lessons(),i=l.indexOf(S.les);return i<0?'':l.slice(i+1).find(g=>words().some(w=>!w.k&&lesOf(w).includes(g)))||''};
 function fixLes(){if(S.les&&!lessons().includes(S.les))S.les=''}
 function setLes(g){S.les=g;keep();lim=100;deal();draw()}
 function drawLes(){const l=lessons(),n={};for(const w of words())if(!w.k)for(const g of lesOf(w))n[g]=(n[g]||0)+1;
-  $('lesw').hidden=!l.length;$('les').innerHTML='<option value="">전체 과</option>'+l.map(g=>`<option value="${esc(g)}">${esc(g)}과 (${n[g]?'남은 '+n[g]+'개':'완료'})</option>`).join('');$('les').value=S.les}
+  $('lesw').hidden=!l.length;$('les').innerHTML='<option value="">전체</option>'+l.map(g=>`<option value="${esc(g)}">${esc(lab(g))} (${n[g]?'남은 '+n[g]+'개':'완료'})</option>`).join('');$('les').value=S.les}
 $('les').onchange=e=>setLes(e.target.value);
 function drawCard(){
   const all=scope(),t=$('tc');$('foot').hidden=!ready||!deck.length;
   if(!ready)return;
-  if(!deck.length){t.innerHTML=`<div class="done"><h2>${S.les?esc(S.les)+'과를 ':''}다 외웠어요</h2><p>${all.length}개를 모두 체크했습니다. 다시 보려면 체크를 풀어 주세요.</p><button class="main" id="again">처음부터 다시 외우기</button>${nextLes()?` <button class="say" id="nl">${esc(nextLes())}과로 가기</button>`:''}</div>`;if($('nl'))$('nl').onclick=()=>setLes(nextLes());$('again').onclick=resetAll;return}
+  if(!deck.length){t.innerHTML=`<div class="done"><h2>${S.les?esc(lab(S.les))+' 단어를 ':''}다 외웠어요</h2><p>${all.length}개를 모두 체크했습니다. 다시 보려면 체크를 풀어 주세요.</p><button class="main" id="again">처음부터 다시 외우기</button>${nextLes()?` <button class="say" id="nl">${esc(lab(nextLes()))}(으)로 가기</button>`:''}</div>`;if($('nl'))$('nl').onclick=()=>setLes(nextLes());$('again').onclick=resetAll;return}
   const w=byId(deck[pos]),rel=kin(w),hasK=KAN.test(w.w)&&(w.h||w.t);
   const jp=`<p class="word" lang="ja">${esc(w.w)}</p>`,ko=`<p class="word ko">${esc(w.m)}</p>`;
   const say=`<button class="say" data-say="w">발음 듣기</button>`;
@@ -185,6 +186,7 @@ function drawCard(){
   ${hint&&!open?`<div class="hint">${kjHtml(w)||esc(w.t)}</div>`:''}
   <div class="under"><div class="ans${open?'':' off'}">${S.rev?jp+`<p class="read" lang="ja">${esc(w.r)}</p>`+say:`<p class="read" lang="ja">${esc(w.r)}</p><p class="mean">${esc(w.m)}</p>`}
   ${w.x?`<div class="ex"><p class="j" lang="ja">${esc(w.x)}</p><p class="s" lang="ja">${esc(w.xr)}</p><p>${esc(w.xm)}</p><button class="say" data-say="x" style="margin-top:8px">예문 듣기</button></div>`:''}
+  ${w.x2?`<div class="ex"><p class="s">대화 예문</p><p class="j" lang="ja">${esc(w.x2)}</p><p class="s" lang="ja">${esc(w.xr2)}</p><p>${esc(w.xm2)}</p><button class="say" data-say="x2" style="margin-top:8px">예문 듣기</button></div>`:''}
   ${w.h||w.t?`<div class="ex">${kjHtml(w)}${w.t?`<p style="margin-top:6px">${esc(w.t)}</p>`:''}</div>`:''}
   ${rel.length?`<div class="ex"><p class="s">같은 한자가 들어간 단어</p><p>${rel.map(o=>`<span lang="ja">${esc(o.w)}</span> ${esc(o.m)}`).join(' · ')}</p></div>`:''}</div>
   <button class="sheet${open?' away':''}" id="sheet">답 보기<small>빨간 시트를 눌러 치우세요</small></button></div>`;
@@ -234,14 +236,14 @@ function speak(s){
 // 녹음 음성: 단어장 전체를 미리 녹음해 둔 파일. 고친 단어는 녹음이 없어 기기 음성으로 읽는다
 let rec={},player=null,url='';const packs=new Map(),got=new Map();
 const packName=p=>'a'+String(p).padStart(2,'0')+'.mp3';
-const recKey=(w,k)=>k==='x'?w.x:w.w+'|'+w.r;
+const recKey=(w,k)=>k==='w'?w.w+'|'+w.r:w[k];
 function load(p){
   if(!packs.has(p))packs.set(p,fetch(packName(p)).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{got.set(p,b);return b}).catch(e=>{packs.delete(p);throw e}));
   return packs.get(p);
 }
-const warm=w=>{for(const k of['w','x']){const e=rec[recKey(w,k)];if(e)load(e[0]).catch(()=>{})}};
+const warm=w=>{for(const k of['w','x','x2']){const e=rec[recKey(w,k)];if(e)load(e[0]).catch(()=>{})}};
 function playRec(w,k){
-  const text=k==='x'?w.x:w.r||w.w,e=rec[recKey(w,k)];
+  const text=k==='w'?w.r||w.w:w[k],e=rec[recKey(w,k)];
   if(!e)return speak(text);
   const me=++turn;syn?.cancel();voice?.stop?.();
   const go=b=>{if(me!==turn)return;player=player||new Audio();if(url)URL.revokeObjectURL(url);
@@ -326,7 +328,7 @@ $('fill').onclick=async()=>{
 // 공통
 let tt;function toast(m,undo,label='되돌리기'){const t=$('toast'),b=t.lastElementChild;t.firstElementChild.textContent=m;b.hidden=!undo;b.textContent=label;b.onclick=()=>{t.hidden=true;undo()};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
 function stat(){drawLes();const a=scope(),k=a.filter(w=>w.k).length;$('bar').style.width=a.length?k/a.length*100+'%':0;
-  $('stat').textContent=(S.les?S.les+'과 ':'')+`${a.length}개 중 ${k}개 외움.`+(isSample()?' 지금은 샘플 단어예요. 내 단어를 넣으면 사라집니다.':!db?' 이 브라우저에만 저장됩니다.':'')}
+  $('stat').textContent=(S.les?lab(S.les)+' ':'')+`${a.length}개 중 ${k}개 외움.`+(isSample()?' 지금은 샘플 단어예요. 내 단어를 넣으면 사라집니다.':!db?' 이 브라우저에만 저장됩니다.':'')}
 function opts(){$('dir').textContent=S.rev?'뜻 → 일본어':'일본어 → 뜻';$('cv').hidden=true;S.cv=false;for(const k of['mix','auto','slow','cv'])$(k).setAttribute('aria-pressed',S[k])}
 function draw(){if(!ready)return;stat();drawCard();drawList();drawAi()}
 let cur='study';function view(v){cur=v;for(const s of['study','list','add'])$(s).hidden=s!==v;document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));scrollTo(0,0);if(ready){drawList();drawAi()}}
@@ -343,8 +345,18 @@ addEventListener('keydown',e=>{if(cur!=='study'||!ready||!deck.length||e.repeat|
 addEventListener('claude:export',e=>e.detail.setRows('#rows',words().map(w=>({...Object.fromEntries(F.map(f=>[f[1].replace(/ \(.*/,''),w[f[0]]||''])),외움:w.k?'예':'아니오'}))));
 opts();
 
-async function local(){let t=null;try{t=localStorage.getItem('tango-words')}catch{}
-  try{chunks=new Map(t?JSON.parse(t):await(await fetch('words.json')).json())}catch{toast('단어장을 불러오지 못했어요. 새로고침해 주세요.')}ready=true;fixLes();deal();draw();preview()}
+async function local(){let t=null,done=false;try{t=localStorage.getItem('tango-words');done=!!localStorage.getItem('tango-seed2')}catch{}
+  const seed=async()=>new Map(await(await fetch('words.json')).json());
+  try{chunks=t?new Map(JSON.parse(t)):await seed()}catch{toast('단어장을 불러오지 못했어요. 새로고침해 주세요.')}
+  try{
+    // 예전에 저장한 기록에는 새 묶음만 한 번 더해 준다 (외운 표시는 그대로)
+    if(t&&!done&&chunks.has('wmr7k2list-0000')){for(const[c,list]of await seed()){
+        if(c==='wmr7k2list-0008'){if(!chunks.has(c))chunks.set(c,list);continue}
+        for(const n of list){const w=n.x2&&chunks.get(c)?.find(o=>o.id===n.id&&o.w===n.w);
+          if(w)Object.assign(w,{g:n.g,x2:n.x2,xr2:n.xr2,xm2:n.xm2})}}
+      localStorage.setItem('tango-words',JSON.stringify([...chunks]))}
+    if(chunks.size)localStorage.setItem('tango-seed2','1')}catch{}
+  ready=true;fixLes();deal();draw();preview()}
 (async()=>{
   const C=window.claude;if(!C?.use)return local();
   C.use('tts').then(v=>{voice=v;opts()}).catch(()=>{});C.use('sample').then(v=>{ask=v;if(ready)drawAi()}).catch(()=>{});
