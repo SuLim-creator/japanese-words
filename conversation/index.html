@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본어 회화 암기</title>
+<meta name="claude:search" content="일본어 회화 1~30과의 354문장을 소리로 듣고 외우는 학습 프로그램입니다. 한글 발음과 가나가 소리에 맞춰 색칠되고, 글자를 점점 가리며 외우기, 조각 맞추기 퀴즈, 역할극, 간격 복습 카드를 할 수 있습니다. 빨간 바탕에 흰 역 이름표와 노선도 모양의 화면이고, 암호를 넣어야 열립니다. 플래시카드, 단어장, 섀도잉 연습.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Jua&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#17181b,#f3f1ec);--dim:light-dark(#5b5e66,#a9adb5);--line:light-dark(#d92f16,#ff7355);--field:light-dark(#d92f16,#8c2110);--panel:light-dark(#fff,#22252a);--soft:light-dark(#f3f3f1,#1f2226);--rule:light-dark(#dcdcd8,#3a3e45);--long:light-dark(#f2b200,#ffc933);--ok:light-dark(#0a6fc2,#6db8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Noto Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0}h2{font-size:24px;line-height:1.2;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;background:none;border-radius:8px}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:max(16px,3vw)}
+.btn{padding:10px 18px;font-weight:600;border:2px solid var(--ink);background:var(--panel)}.btn.main{background:var(--ink);color:var(--bg)}.btn[disabled]{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dim{color:var(--dim)}.hide,[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.field{background:var(--field);color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:8px}.top button{font-weight:700;padding:0 6px;color:#fff;font-size:17px}
+#les{flex:0 1 340px;height:44px;font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:0;border-radius:8px;padding-inline:12px;text-overflow:ellipsis}
+@media(max-width:560px){.top{flex-wrap:wrap}#les{order:3;flex:1 0 100%}}
+.locked #les,.locked #rvb{display:none}.gate .wrap{padding-bottom:40px;max-width:560px}.gate h1{font-size:clamp(26px,4.6vw,36px);line-height:1.1;margin-bottom:10px}.gate label{display:block}.gate #pw{display:block;width:100%;max-width:240px;height:56px;margin:16px auto;border:2px solid var(--ink);border-radius:8px;background:var(--panel);text-align:center;font-size:26px;letter-spacing:.3em}.gate #pmsg{min-height:1.6em;margin-top:12px}
+/* 역 이름표 */
+.sign{background:var(--panel);color:var(--ink);border-radius:10px;overflow:hidden;box-shadow:0 10px 0 light-dark(#0000001f,#00000059)}
+.sign .in{padding:clamp(18px,3.4vw,34px) clamp(16px,3.4vw,38px) 20px;text-align:center}
+.sign .band{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center;background:var(--line);color:light-dark(#fff,#1a0c08);min-height:52px}
+.sign .band button{min-height:52px;padding:4px 14px;text-align:left;font-weight:600;font-size:15px;line-height:1.25;border-radius:0}.sign .band button:last-child{text-align:right}
+.sign .band i{height:52px;background:light-dark(#17181b,#f3f1ec)}
+#hero .sign{border:7px solid var(--panel)}
+.hang{display:flex;justify-content:space-between;padding-inline:16%}.hang i{width:8px;height:26px;background:light-dark(#8e1c0b,#4d1107)}
+.tac{height:26px;background:var(--long) radial-gradient(circle at 50% 50%,#0000002e 0 4px,#0000 4.6px) 0 0/18px 13px}
+#hero{padding-bottom:34px}#hero h1{font-size:clamp(26px,4.6vw,38px);line-height:1.1;font-weight:700}
+#hero .cks{justify-content:center;margin:16px 0 4px}#hero .row{justify-content:center;margin-top:18px}
+/* 조각 */
+.cks{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:stretch}
+.ck{display:grid;gap:1px;align-content:start;justify-items:center;padding:6px 10px 7px;background:var(--soft);border-radius:8px;text-align:center;min-height:44px;min-width:52px}
+.hg{font:400 25px/1.3 Jua,"IBM Plex Sans KR",sans-serif;white-space:nowrap}.kn{font:500 16px/1.4 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Noto Sans JP",sans-serif;white-space:nowrap}.gl{font-size:13.5px;line-height:1.35;color:var(--dim)}
+.ck b{font-weight:inherit;border-radius:4px}.ck b.on{color:var(--line)}
+.lg{display:inline-block;width:.62em;height:.2em;border-radius:.1em;background:var(--long);vertical-align:.24em;margin-inline:.04em}.lg.on{background:var(--line)}
+.big .hg{font-size:clamp(28px,5.4vw,42px)}.big .kn{font-size:clamp(17px,2.4vw,21px)}.big .gl{font-size:15px}
+.big .ck{padding:8px 12px 10px}
+.ck.hid .hg,.ck.hid .kn{color:transparent;user-select:none;background:var(--rule);border-radius:6px}.ck.hid .kn{height:0;overflow:hidden}.ck.hid .lg{background:none}.ck.hid .hg b{color:transparent}
+body.x-hg .hg,body.x-kn .kn,body.x-gl .gl,body.x-kj .kj,body.x-ko .line>.ko{display:none}
+.quizing .gl,.nogl .gl{display:none}
+.kj{font:500 17px/1.6 "Zen Maru Gothic","Noto Sans JP",sans-serif}
+.act{font-style:normal;color:var(--dim);font-size:.82em;font-weight:400}
+</style>
+<header class="field"><div class="wrap top"><button data-a="go" data-v="home">일본어 회화 암기</button><select id="les" aria-label="학습 단원 고르기"><option value="0">단원 고르기</option></select><button data-a="go" data-v="review" id="rvb"></button></div></header>
+<main id="app"><div class="wrap" style="padding-block:40px"><p id="load">354문장을 불러오는 중이에요…</p></div></main>
+
+<style>
+.sec{padding-block:clamp(28px,4vw,52px)}.sec>.wrap>h2{margin-bottom:6px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:22px;border-bottom:2px solid var(--ink)}.nums b{display:block;font:400 clamp(30px,6vw,46px)/1.05 Jua,sans-serif}.nums span{font-size:15px}
+/* 노선도 */
+.map{columns:270px;column-gap:32px;margin-top:18px}
+.st{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:58px;text-align:left;break-inside:avoid;border-radius:0;padding:4px 0}
+.st::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:var(--line)}
+.st .no{position:relative;width:44px;height:44px;border-radius:50%;border:4px solid var(--ink);background:conic-gradient(var(--long) var(--p),var(--panel) 0);display:grid;place-items:center;font:400 18px/1 Jua,sans-serif}.st .no span{color:var(--ink)}.st[data-has="1"] .no span{color:light-dark(#17181b,#fff);text-shadow:0 0 3px var(--panel),0 0 3px var(--panel)}
+.st strong{display:block;font-weight:600;line-height:1.3}.st small{font-size:14px;color:var(--dim)}.st.now strong{color:var(--line)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 28px;margin-top:18px}.rules h3{font-size:18px;margin-bottom:4px}.rules .cks{margin-top:10px}
+#q{width:100%;max-width:520px;height:48px;border:2px solid var(--ink);border-radius:8px;background:var(--panel);padding-inline:14px;font-size:16px;margin:12px 0 8px}
+/* 과 화면 */
+.lh{padding-block:6px 0}.lh h1{font-size:clamp(28px,5vw,40px);line-height:1.1}.lh p{margin:8px 0 14px;max-width:62ch}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.tabs button{color:#fff;font-weight:600;background:#00000030;border-radius:8px 8px 0 0;padding:8px 4px;line-height:1.25;font-size:15px}.tabs button[aria-current=true]{background:var(--bg);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:2px solid var(--ink);padding-block:10px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}.seg button{border-radius:0;padding:0 11px;font-size:15px;min-height:40px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.view .seg{border-width:2px}.view .seg button{border:0}.view{padding-block:12px 0;font-size:15px;gap:4px 8px}.view button{padding:0 12px;border:2px solid var(--rule);min-height:40px}.view button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.line{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 12px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.line>*{grid-column:2}.line .who{font-size:15px;font-weight:600;display:flex;gap:4px 10px;align-items:center;flex-wrap:wrap}.line .who button{font-size:14px;font-weight:500;min-height:32px;padding:0 10px;border:1.5px solid var(--rule)}
+.pl{grid-column:1!important;grid-row:1/4;width:48px;height:48px;border-radius:50%;background:var(--ink);display:grid;place-items:center;align-self:start}.pl::after{content:"";border:solid transparent;border-width:9px 0 9px 15px;border-left-color:var(--bg);margin-left:4px}
+.b1 .pl{background:var(--line)}.line.play{background:linear-gradient(90deg,transparent,var(--soft) 8%,var(--soft) 92%,transparent)}
+.ko{font-size:17px;font-weight:500}.tip{font-size:15px;color:var(--dim)}
+/* 외우기 */
+.stage{max-width:860px;margin-inline:auto;padding-block:22px 40px}.stage .sign{box-shadow:none;border:2px solid var(--ink)}
+.stage .cks{justify-content:center;margin-top:18px}.stage .line .cks{justify-content:flex-start;margin-top:0}.mean{font-size:clamp(20px,3.2vw,26px);font-weight:600;line-height:1.35}
+.prog{height:10px;background:var(--soft)}.prog i{display:block;height:100%;background:var(--line);transition:width .3s}
+.steps{display:flex;justify-content:center;gap:6px;margin-top:14px;font-size:14px;color:var(--dim);align-items:center}.steps i{width:26px;height:8px;border-radius:4px;background:var(--rule)}.steps i.f{background:var(--line)}
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}.rate button{border:2px solid var(--ink);padding:8px 6px;font-weight:700;line-height:1.3;background:var(--panel)}.rate small{display:block;font-weight:400;font-size:13.5px;color:var(--dim)}.rate button:last-child{background:var(--ink);color:var(--bg)}.rate button:last-child small{color:inherit}
+.hint{margin:14px auto 0;max-width:56ch;font-size:15px;text-align:left;padding:10px 14px;background:var(--soft);border-radius:8px}.hint b{font-weight:600}.hint p+p{margin-top:6px}
+.slots{min-height:78px;border-bottom:3px solid var(--ink);padding-bottom:8px}.tiles{margin-top:20px!important}
+.opts{display:grid;gap:10px;margin-top:18px}.opts button{border:2px solid var(--ink);padding:10px 16px;text-align:left;font-size:17px;background:var(--panel)}.opts .good{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#0c1a26)}.opts .bad{opacity:.5;text-decoration:line-through}
+.ck.no{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.turn .cks{margin:8px 0 14px;justify-content:flex-start}.turn{background:light-dark(#fff3cc,#3b3110);border-radius:10px;padding-inline:12px}
+.dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);color:var(--bg);padding:12px 0 max(12px,env(safe-area-inset-bottom))}.dock .wrap{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:0 10px;align-items:center}.dock b{font:400 21px/1.3 Jua,sans-serif}.dock .lg{background:var(--long)}.dock button{font-size:24px;line-height:1}.dock p{font-size:15px}.dock p b{font:600 14px/1.4 inherit;font-family:inherit;margin-right:4px}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-block:26px 40px}.ends button{text-align:left;border:2px solid var(--ink);padding:10px 14px;font-weight:600;line-height:1.3}.ends button:last-child{text-align:right;grid-column:2}
+footer{border-top:2px solid var(--ink);padding-block:18px 90px;font-size:14px;color:var(--dim)}
+@media(max-width:560px){.line{grid-template-columns:42px minmax(0,1fr);gap:4px 10px}.pl{width:42px;height:42px}.hg{font-size:23px}.tabs button{font-size:14px}.bar .btn{padding-inline:12px}.seg button{padding:0 9px;font-size:14px}.s-rate{display:flex;width:100%}.s-rate button{flex:1 1 0;padding:4px 2px;line-height:1.2}}
+</style>
+<div class="dock" id="dock" hidden aria-live="polite"><div class="wrap"><div id="dk"></div><button data-a="undock" aria-label="닫기">×</button></div></div>
+<footer><div class="wrap"><p id="sync">학습 기록은 이 브라우저에 저장돼요.</p><p>음성은 Kokoro-82M(Apache 2.0)으로 만든 합성 음성이라 억양이 원어민과 조금 다를 수 있어요.</p></div></footer>
+
+<script src="app.js"></script>
+</body></html>
