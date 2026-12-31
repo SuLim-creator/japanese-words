@@ -13,3 +13,5 @@
 [conversation](conversation/) 폴더는 회화 30과 354문장을 듣고 외우는 웹앱입니다. 소리에 맞춰 한글 발음과 가나가 색칠되고, 지우며 외우기, 조각 맞추기, 역할극, 간격 복습을 할 수 있습니다. 암호를 넣어야 열리며, 대화 문장과 음성은 `data` 폴더에 암호화(AES-GCM)되어 있습니다. 학습 기록은 브라우저에 저장됩니다.
 
 내 컴퓨터에서 열 때는 파일을 바로 열지 말고 이 저장소 폴더에서 `python3 -m http.server`를 실행한 뒤 `http://localhost:8000/conversation/`으로 접속하세요.
+
+이 폴더의 음성은 VOICEVOX로 만들었습니다. VOICEVOX:四国めたん, VOICEVOX:玄野武宏, VOICEVOX:青山龍星
